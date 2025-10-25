@@ -344,31 +344,35 @@ export class BedrockChatLanguageModel implements LanguageModelV3 {
       // reasoning
       if (part.reasoningContent) {
         if ('reasoningText' in part.reasoningContent) {
-          const reasoning: LanguageModelV3Reasoning = {
+          const reasoning: any = {
             type: 'reasoning',
             text: part.reasoningContent.reasoningText.text,
           };
 
           if (part.reasoningContent.reasoningText.signature) {
-            reasoning.providerMetadata = {
+            const metadata = {
               bedrock: {
                 signature: part.reasoningContent.reasoningText.signature,
               } satisfies BedrockReasoningMetadata,
             };
+            reasoning.providerMetadata = metadata;
+            reasoning.providerOptions = metadata;
           }
 
           content.push(reasoning);
         } else if ('redactedReasoning' in part.reasoningContent) {
+          const metadata = {
+            bedrock: {
+              redactedData:
+                part.reasoningContent.redactedReasoning.data ?? '',
+            } satisfies BedrockReasoningMetadata,
+          };
           content.push({
             type: 'reasoning',
             text: '',
-            providerMetadata: {
-              bedrock: {
-                redactedData:
-                  part.reasoningContent.redactedReasoning.data ?? '',
-              } satisfies BedrockReasoningMetadata,
-            },
-          });
+            providerMetadata: metadata,
+            providerOptions: metadata,
+          } as LanguageModelV3Reasoning);
         }
       }
 

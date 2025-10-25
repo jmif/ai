@@ -6,6 +6,7 @@ import {
   LanguageModelV3FinishReason,
   LanguageModelV3FunctionTool,
   LanguageModelV3Prompt,
+  LanguageModelV3Reasoning,
   LanguageModelV3Source,
   LanguageModelV3StreamPart,
   LanguageModelV3ToolCall,
@@ -511,27 +512,31 @@ export class AnthropicMessagesLanguageModel implements LanguageModelV3 {
           break;
         }
         case 'thinking': {
+          const metadata = {
+            anthropic: {
+              signature: part.signature,
+            } satisfies AnthropicReasoningMetadata,
+          };
           content.push({
             type: 'reasoning',
             text: part.thinking,
-            providerMetadata: {
-              anthropic: {
-                signature: part.signature,
-              } satisfies AnthropicReasoningMetadata,
-            },
-          });
+            providerMetadata: metadata,
+            providerOptions: metadata,
+          } as LanguageModelV3Reasoning);
           break;
         }
         case 'redacted_thinking': {
+          const metadata = {
+            anthropic: {
+              redactedData: part.data,
+            } satisfies AnthropicReasoningMetadata,
+          };
           content.push({
             type: 'reasoning',
             text: '',
-            providerMetadata: {
-              anthropic: {
-                redactedData: part.data,
-              } satisfies AnthropicReasoningMetadata,
-            },
-          });
+            providerMetadata: metadata,
+            providerOptions: metadata,
+          } as LanguageModelV3Reasoning);
           break;
         }
         case 'tool_use': {
