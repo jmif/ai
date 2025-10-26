@@ -9,6 +9,7 @@ Mastra requires AI SDK v5 (stable release), not v6 beta. The fix has been backpo
 ## What's Fixed
 
 **Issue**: Multi-turn conversations with extended thinking + tools fail with error:
+
 ```
 messages.1.content.0.type: Expected `thinking` or `redacted_thinking`, but found `text`
 ```
@@ -16,6 +17,7 @@ messages.1.content.0.type: Expected `thinking` or `redacted_thinking`, but found
 **Root Cause**: Frameworks like Mastra use `response.content` directly to build conversation history, bypassing the AI SDK's `toResponseMessages` helper. The providers only populated `providerMetadata`, but the converters read from `providerOptions`.
 
 **Fix**: Populate BOTH `providerMetadata` and `providerOptions` with the same signature data in:
+
 - `@ai-sdk/anthropic@2.0.37` (v5)
 - `@ai-sdk/amazon-bedrock@3.0.47` (v5)
 
@@ -68,6 +70,7 @@ Navigate to your Mastra project and edit `package.json`:
 **Important**: Use the published `ai` package from npm (v5.0.78 or later). Only the provider packages need to be local.
 
 **Example** (replace with YOUR path from Step 1):
+
 ```json
 {
   "dependencies": {
@@ -80,6 +83,7 @@ Navigate to your Mastra project and edit `package.json`:
 ```
 
 Install:
+
 ```bash
 pnpm install
 ```
@@ -106,6 +110,7 @@ pnpm start
 ```
 
 **Expected Result:**
+
 - ✅ No error: "Expected `thinking` or `redacted_thinking`, but found `text`"
 - ✅ Multi-turn conversations with extended thinking + tools work correctly
 - ✅ Thinking signatures are preserved across conversation turns
@@ -149,6 +154,7 @@ nano package.json
 ```
 
 Change back to published versions:
+
 ```json
 {
   "dependencies": {
@@ -161,6 +167,7 @@ Change back to published versions:
 ```
 
 Reinstall:
+
 ```bash
 pnpm install --force
 ```
@@ -176,6 +183,7 @@ pnpm install --force
 ## Test Results
 
 All tests passing:
+
 - ✅ Anthropic provider: 141/141 tests passed
 - ✅ Bedrock provider: 158/158 tests passed
 - ✅ New round-trip tests: 8/8 tests passed
@@ -183,6 +191,7 @@ All tests passing:
 ## Troubleshooting
 
 ### Build failed?
+
 ```bash
 cd /path/to/ai
 pnpm --filter @ai-sdk/provider build
@@ -191,6 +200,7 @@ pnpm --filter @ai-sdk/anthropic build
 ```
 
 ### Changes not reflected?
+
 ```bash
 # Rebuild the package
 cd /path/to/ai
@@ -202,6 +212,7 @@ pnpm install --force
 ```
 
 ### Still getting the error?
+
 ```bash
 # Verify the fix is actually present
 grep "providerOptions.*metadata" node_modules/@ai-sdk/anthropic/dist/index.js
