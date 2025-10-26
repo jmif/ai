@@ -363,8 +363,7 @@ export class BedrockChatLanguageModel implements LanguageModelV3 {
         } else if ('redactedReasoning' in part.reasoningContent) {
           const metadata = {
             bedrock: {
-              redactedData:
-                part.reasoningContent.redactedReasoning.data ?? '',
+              redactedData: part.reasoningContent.redactedReasoning.data ?? '',
             } satisfies BedrockReasoningMetadata,
           };
           content.push({

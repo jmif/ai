@@ -30,7 +30,9 @@ describe('Bedrock Extended Thinking Signature Round-trip (Mastra Fix)', () => {
       );
 
       expect(reasoningBlock).toBeDefined();
-      expect((reasoningBlock as any).reasoningContent.reasoningText).toMatchObject({
+      expect(
+        (reasoningBlock as any).reasoningContent.reasoningText,
+      ).toMatchObject({
         text: 'I need to analyze this carefully...',
         signature: 'bedrock-test-sig-123',
       });
