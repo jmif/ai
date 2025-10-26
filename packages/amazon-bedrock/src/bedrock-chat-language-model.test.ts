@@ -2141,6 +2141,11 @@ describe('doGenerate', () => {
               "signature": "abc123signature",
             },
           },
+          "providerOptions": {
+            "bedrock": {
+              "signature": "abc123signature",
+            },
+          },
           "text": "I need to think about this problem carefully...",
           "type": "reasoning",
         },
@@ -2212,6 +2217,11 @@ describe('doGenerate', () => {
               "redactedData": "redacted-reasoning-data",
             },
           },
+          "providerOptions": {
+            "bedrock": {
+              "redactedData": "redacted-reasoning-data",
+            },
+          },
           "text": "",
           "type": "reasoning",
         },
@@ -2257,11 +2267,21 @@ describe('doGenerate', () => {
               "signature": "sig1",
             },
           },
+          "providerOptions": {
+            "bedrock": {
+              "signature": "sig1",
+            },
+          },
           "text": "First reasoning block",
           "type": "reasoning",
         },
         {
           "providerMetadata": {
+            "bedrock": {
+              "redactedData": "redacted-data",
+            },
+          },
+          "providerOptions": {
             "bedrock": {
               "redactedData": "redacted-data",
             },

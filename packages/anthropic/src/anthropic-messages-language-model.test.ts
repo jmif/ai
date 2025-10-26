@@ -189,6 +189,11 @@ describe('AnthropicMessagesLanguageModel', () => {
                   "signature": "1234567890",
                 },
               },
+              "providerOptions": {
+                "anthropic": {
+                  "signature": "1234567890",
+                },
+              },
               "text": "I am thinking...",
               "type": "reasoning",
             },

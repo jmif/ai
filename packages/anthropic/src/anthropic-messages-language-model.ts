@@ -6,6 +6,7 @@ import {
   LanguageModelV2FinishReason,
   LanguageModelV2FunctionTool,
   LanguageModelV2Prompt,
+  LanguageModelV2Reasoning,
   LanguageModelV2Source,
   LanguageModelV2StreamPart,
   LanguageModelV2Usage,
@@ -485,27 +486,31 @@ export class AnthropicMessagesLanguageModel implements LanguageModelV2 {
           break;
         }
         case 'thinking': {
+          const metadata = {
+            anthropic: {
+              signature: part.signature,
+            } satisfies AnthropicReasoningMetadata,
+          };
           content.push({
             type: 'reasoning',
             text: part.thinking,
-            providerMetadata: {
-              anthropic: {
-                signature: part.signature,
-              } satisfies AnthropicReasoningMetadata,
-            },
-          });
+            providerMetadata: metadata,
+            providerOptions: metadata,
+          } as LanguageModelV2Reasoning);
           break;
         }
         case 'redacted_thinking': {
+          const metadata = {
+            anthropic: {
+              redactedData: part.data,
+            } satisfies AnthropicReasoningMetadata,
+          };
           content.push({
             type: 'reasoning',
             text: '',
-            providerMetadata: {
-              anthropic: {
-                redactedData: part.data,
-              } satisfies AnthropicReasoningMetadata,
-            },
-          });
+            providerMetadata: metadata,
+            providerOptions: metadata,
+          } as LanguageModelV2Reasoning);
           break;
         }
         case 'tool_use': {
